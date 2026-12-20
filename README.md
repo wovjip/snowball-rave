@@ -31,7 +31,7 @@ Download `index.html` and open it in a browser. That is all: one file, no build 
 
 ## Contributing
 
-Ideas, bug reports and changes are welcome.
+Ideas, bug reports and changes are welcome. This is a hobby project, so please be patient: I usually reply within a week.
 
 - Open an **issue** to suggest an idea or report a bug.
 - To change something: fork the repository, edit `index.html`, and open a **pull request**. Please keep it a single self-contained file.
