@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Snowball Rave</title>
-<meta name="claude:search" content="Snowball Rave ist ein einfaches Shooter-Spiel im Winter: Unten läuft ein Schneemann hin und her und wirft Schneebälle in Salven auf grimmige Schneemänner mit Zylinder, Sombrero oder Basecap, die auf verschneiten Hangstufen wandern und im Takt der Bassdrum hopsen. Getroffene Schneemänner zersplittern oder schweben ins Tal. Jeder zerstörte Schneemann lässt einen Techno-Track wachsen. Deutsch und Englisch, Steuerung per Pfeiltasten oder Finger.">
+<meta name="claude:search" content="Snowball Rave ist ein einfaches Shooter-Spiel im Winter: Unten läuft ein Schneemann hin und her und wirft Schneebälle in Salven auf grimmige, freche und zwinkernde Schneemänner und Schneefrauen mit Zylinder, Sombrero oder Basecap, die auf verschneiten Hangstufen wandern und im Takt der Bassdrum hopsen. Getroffene Schneemänner zersplittern oder schweben ins Tal. Jeder zerstörte Schneemann lässt den Track wachsen, wahlweise Techno, House oder Hip-Hop. Deutsch und Englisch, Steuerung per Pfeiltasten oder Finger.">
+<script data-goatcounter="https://wovjip.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 :root{--bg:#0e131d;--panel:#161d2b;--line:#2a3447;--text:#e9edf5;--muted:#8c97ad;--accent:#ff7096;--ice:#7fd3ff;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 body{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
-.app{max-width:1100px;margin:0 auto;display:grid;gap:8px}
+.app{max-width:1240px;margin:0 auto;display:grid;gap:8px}
 header{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 h1{font-size:1.35rem;margin:0}
 h1 span{color:var(--ice)}
@@ -24,20 +25,36 @@ h1 span{color:var(--ice)}
 .btn{border:1px solid var(--line);border-radius:999px}
 label.vol{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.9rem}
 input[type=range]{accent-color:var(--accent);width:110px}
-.wrap{margin:0 auto;width:min(100%,calc((100dvh - 180px) * 720 / 880))}
-.credit{text-align:right;font-size:.9rem;color:var(--muted);padding-top:6px}
+.play{display:flex;justify-content:center;align-items:flex-start;gap:16px}
+.wrap{width:min(100%,max(360px,calc((100dvh - 190px) * 720 / 880)));flex:none}
+.credit{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);padding-top:6px}
+.credit small{font-size:.4rem}
+select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 10px;font:inherit;font-size:.9rem;min-height:36px}
+aside{width:250px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.45}
+aside h3{margin:0 0 6px;font-size:1rem;color:var(--ice)}
+aside h3+p,aside ul{margin:0 0 12px}
+aside ul{padding-left:1.1em}
+aside li{margin-bottom:4px}
+aside b{color:var(--text)}
+aside .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+aside .x{background:none;border:0;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:2px 6px}
+aside.closed{padding:0;border:0;background:none}
+aside.closed .body,aside:not(.closed) #helpOpen{display:none}
+@media (max-width:1000px){aside{display:none}}
+.note{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:rgba(22,29,43,.95);border:1px solid var(--accent);border-radius:10px;padding:8px 12px;font-size:.88rem;max-width:90%;text-align:center}
+.note.hide{display:none}
 .credit a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
 .credit a:hover{border-color:var(--accent)}
 .stage{position:relative;width:100%;aspect-ratio:720/880;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
-#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,12,20,.66);padding:16px}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,12,20,.66);padding:10px}
 #overlay.hide{display:none}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;max-width:400px;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 0;max-width:400px;max-height:100%;overflow:auto;text-align:center;font-size:clamp(.8rem,2.2vmin,1rem)}
 .card h2{margin:0 0 10px}
 .card p{color:var(--muted);margin:0 0 12px;line-height:1.45}
 .card ol{text-align:left;margin:0 0 16px;padding-left:1.3em;line-height:1.5}
 .card ol b{color:var(--ice)}
-.card button{background:var(--accent);color:#1a0d12;border:0;border-radius:999px;padding:11px 24px;font:inherit;font-weight:700;cursor:pointer}
+.card button{position:sticky;bottom:0;margin-bottom:14px;box-shadow:0 0 0 10px var(--panel);background:var(--accent);color:#1a0d12;border:0;border-radius:999px;padding:11px 24px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -54,9 +71,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
       <button data-m="off" data-i="off"></button>
     </div>
     <label class="vol"><span data-i="music"></span> <input type="range" id="vol" min="0" max="100" value="80"></label>
+    <button class="btn" id="style" title="Stil wechseln / change style">Techno 1 · Acid</button>
     <button class="btn" id="sfx"></button>
     <button class="btn" id="lang" title="Sprache / Language">EN</button>
   </header>
+  <div class="play">
   <div class="wrap">
   <div class="stage">
     <canvas id="c"></canvas>
@@ -65,8 +84,17 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
       <div id="ovP"></div>
       <button id="ovB"></button>
     </div></div>
+    <div id="note" class="note hide"></div>
   </div>
-  <footer class="credit"><span data-i="by"></span> <a href="https://www.linkedin.com/in/willischroll/" target="_blank" rel="noopener">Willi</a> · <a href="https://github.com/wovjip" target="_blank" rel="noopener">wovjip</a></footer>
+  <footer class="credit"><small data-i="gc"></small><span><span data-i="by"></span> <a href="https://www.linkedin.com/in/willischroll/" target="_blank" rel="noopener">Willi</a> · <a href="https://github.com/wovjip" target="_blank" rel="noopener">wovjip</a></span></footer>
+  </div>
+  <aside id="help">
+    <button class="btn" id="helpOpen" data-i="helpBtn"></button>
+    <div class="body">
+      <div class="top"><h3 data-i="helpT"></h3><button class="x" id="helpClose" aria-label="close">×</button></div>
+      <div id="helpBody"></div>
+    </div>
+  </aside>
   </div>
 </div>
 <script>
@@ -77,47 +105,79 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
 
   /* ================= TEXTS (German default, English switch) ================= */
   const T = {
-    de:{track:'Track', score:'Punkte', lives:'Leben', grow:'Wachsend', bg:'Hintergrund', off:'Aus', music:'Musik', sfxOn:'Geräusche an', sfxOff:'Geräusche aus', by:'von',
+    de:{track:'Track', score:'Punkte', lives:'Leben', grow:'Evolve', bg:'Voller Track', growTip:'Jeder Treffer entwickelt den Track weiter', off:'Aus', music:'Volume', sfxOn:'Geräusche an', sfxOff:'Geräusche aus', by:'von',
       start:'<ol><li><b>Laufen:</b> Pfeiltasten ← → oder den Finger unten hin und her ziehen.</li><li><b>Werfen:</b> Leertaste oder Finger <b>gedrückt halten</b> = Salve. Kurz tippen = ein Wurf.</li><li><b>Aufpassen:</b> Getroffene Schneemänner schweben manchmal ins Tal. Der rote Schatten zeigt, wo sie landen. Ab Track 3 werfen sie zurück.</li></ol><p>Jeder zerstörte Schneemann lässt die Musik wachsen.</p>',
       go:"Los geht's", pause:'Pause', pauseP:'<p>Das Spiel wartet auf dich.</p>', resume:'Weiter', overT:'Eingeschneit!', again:'Nochmal',
       overP:(w, sc, n) => '<p>Du hast Track ' + w + ' erreicht und ' + sc + ' Punkte gesammelt. Die Melodie hatte ' + n + ' von 16 Tönen.</p>',
-      melody:'MELODIE', sweep:'16tel + Sweep', back:'Jetzt werfen sie zurück: ausweichen!', hint:'← →  laufen  ·  Leertaste halten = Salve  ·  oder Finger halten und ziehen'},
-    en:{track:'Track', score:'Score', lives:'Lives', grow:'Growing', bg:'Background', off:'Off', music:'Music', sfxOn:'Sounds on', sfxOff:'Sounds off', by:'by',
+      melody:'MELODIE', sweep:'16tel + Sweep', back:'Jetzt werfen sie zurück: ausweichen!', hint:'Leertaste halten = Salve  ·  ← →  laufen', hintTouch:'Finger halten = Salve  ·  ziehen = laufen',
+      style:'Stil', helpBtn:'? Steuerung', helpT:'Steuerung',
+      help:'<p><b>Tastatur:</b> ← → oder A / D laufen · <b>Leertaste halten</b> = Salve · kurz drücken = ein Wurf · <b>P</b> oder <b>Esc</b> = Pause</p><p><b>Maus:</b> ins Spielfeld klicken und halten = Salve, dabei nach links oder rechts ziehen = laufen</p><p><b>Touch:</b> Finger halten und ziehen</p><h3>Gut zu wissen</h3><ul><li>Roter Schatten = dort landet ein fallender Schneemann</li><li>Ab Track 3 werfen sie zurück</li><li><b>DROP!</b> = ein neues Instrument kommt dazu</li><li><b>Evolve:</b> jeder Treffer entwickelt den Track weiter</li><li>Knopf <b>Techno 1–4</b> wechselt den Stil: Acid, Minimal, Hard, Melodic</li></ul>',
+      gc:'Keine Cookies, keine persönlichen Daten. App zählt Besuche und Spielereignisse anonym mit GoatCounter.',
+      browser:'Für Ton und flüssiges Spiel bitte einen aktuellen Browser verwenden (Chrome, Firefox, Safari, Edge).'},
+    en:{track:'Track', score:'Score', lives:'Lives', grow:'Evolve', bg:'Full track', growTip:'Every hit evolves the track', off:'Off', music:'Volume', sfxOn:'Sounds on', sfxOff:'Sounds off', by:'by',
       start:'<ol><li><b>Move:</b> arrow keys ← → or drag your finger along the bottom.</li><li><b>Throw:</b> <b>hold</b> space or your finger for a salvo. A short tap throws once.</li><li><b>Watch out:</b> hit snowmen sometimes float down into the valley. The red shadow shows where they land. From track 3 on they throw back.</li></ol><p>Every snowman you destroy makes the music grow.</p>',
       go:"Let's go", pause:'Paused', pauseP:'<p>The game is waiting for you.</p>', resume:'Resume', overT:'Snowed in!', again:'Play again',
       overP:(w, sc, n) => '<p>You reached track ' + w + ' and scored ' + sc + ' points. The melody had ' + n + ' of 16 notes.</p>',
-      melody:'MELODY', sweep:'16ths + Sweep', back:'Now they throw back: dodge!', hint:'← →  move  ·  hold space = salvo  ·  or hold and drag your finger'}
+      melody:'MELODY', sweep:'16ths + Sweep', back:'Now they throw back: dodge!', hint:'hold space = salvo  ·  ← →  move', hintTouch:'hold finger = salvo  ·  drag = move',
+      style:'Style', helpBtn:'? Controls', helpT:'Controls',
+      help:'<p><b>Keyboard:</b> ← → or A / D to move · <b>hold space</b> = salvo · short press = one throw · <b>P</b> or <b>Esc</b> = pause</p><p><b>Mouse:</b> click and hold on the field = salvo, drag left or right to move</p><p><b>Touch:</b> hold and drag your finger</p><h3>Good to know</h3><ul><li>Red shadow = a falling snowman lands there</li><li>From track 3 on they throw back</li><li><b>DROP!</b> = a new instrument joins</li><li><b>Evolve:</b> every hit evolves the track</li><li>The <b>Techno 1–4</b> button switches style: acid, minimal, hard, melodic</li></ul>',
+      gc:'No cookies, no personal data. The app counts visits and game events anonymously with GoatCounter.',
+      browser:'For sound and smooth play, please use a current browser (Chrome, Firefox, Safari, Edge).'}
   };
   let lang = 'de';
   try { lang = localStorage.getItem('snowballRave.lang') === 'en' ? 'en' : 'de'; } catch (e) {}
   const t = k => T[lang][k];
 
+  /* anonymous usage counter (GoatCounter, no cookies; only on the published site) */
+  const counted = {};
+  function count(name, once){
+    if (once && counted[name]) return; counted[name] = true;
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'snowball-' + name, title:name, event:true}); } catch (e) {}
+  }
+
   /* ================= AUDIO (synth voices adapted from Tonbahn) ================= */
-  let ctx = null, master, musicBus, sfxBus, delay, delayIn, noiseBuf;
+  let distCurve = null, softCurve = null, ctx = null, master, musicBus, sfxBus, delay, delayIn, noiseBuf;
   let musicMode = 'grow', sfxOn = true, musicVol = 0.8, pops = 0, bpm = 122, kickBus, duck, sweep = 0;
   const STEPS = 32, SCALE = [0,3,5,7,10];       // A minor pentatonic
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
   const laneMidi = (base, lane) => base + SCALE[lane % 5] + 12 * Math.floor(lane / 5);
   const MEL = [[0,4],[2,3],[4,2],[6,3],[8,4],[11,5],[12,4],[14,2],[16,1],[18,2],[20,3],[22,1],[24,0],[27,2],[28,1],[30,0]];
-  // techno: acid bass line in semitones above A1, null = rest (kick steps stay free)
-  const ACID = [null,0,12,0, null,0,7,0, null,0,12,3, null,0,7,10, null,0,12,0, null,0,7,0, null,0,12,15, null,12,10,7];
-  const CLAP = [4,12,20,28];
-  const LAYERS = [['Kick',0,'#f3ab3c'],['Hi-Hat',4,'#f3ab3c'],['Acid-Bass',8,'#3fc9b5'],['Clap',12,'#f3ab3c'],['sweep',16,'#3fc9b5']];
+  // Music styles: four techno flavours. One block each: name, tempo range, swing, 16-step kick and clap steps,
+  // kick, clap, hi-hat, bass and melody voice, bass line in semitones above A1 (null = rest). Add a style by copying a block.
+  const STYLES = {
+    techno1:{name:'Techno 1 · Acid', bpm:[122, 134], swing:0, kick:[0,4,8,12], kickV:'normal', clap:[4,12], clapV:'clap', hat:'offbeat', bass:'acid', mel:'stab',
+      line:[null,0,12,0, null,0,7,0, null,0,12,3, null,0,7,10, null,0,12,0, null,0,7,0, null,0,12,15, null,12,10,7]},
+    techno2:{name:'Techno 2 · Minimal', bpm:[124, 132], swing:0.08, kick:[0,4,8,12], kickV:'normal', clap:[3,11,14], clapV:'rim', hat:'sparse', bass:'sub', mel:'stab',
+      line:[null,null,0,null, null,null,null,0, null,null,0,null, null,3,null,null]},
+    techno3:{name:'Techno 3 · Hard', bpm:[132, 142], swing:0, kick:[0,4,8,12], kickV:'hard', clap:[4,12], clapV:'clap', hat:'offbeat', bass:'rough', mel:'stab',
+      line:[null,null,0,null, null,null,0,null, null,null,0,null, null,null,3,null]},
+    techno4:{name:'Techno 4 · Melodic', bpm:[126, 136], swing:0, kick:[0,4,8,12], kickV:'normal', clap:[4,12], clapV:'clap', hat:'offbeat', bass:'roll', mel:'arp',
+      line:[null,0,0,0, null,0,0,0, null,3,3,3, null,0,0,7]}
+  };
+  const STYLE_IDS = Object.keys(STYLES);
+  let style = 'techno1', nextStyle = null;
+  try { const st = localStorage.getItem('snowballRave.style'); if (STYLES[st]) style = st; } catch (e) {}
+  const LAYERS = [['Kick',0,'#f3ab3c'],['Hi-Hat',4,'#f3ab3c'],['Bass',8,'#3fc9b5'],['Clap',12,'#f3ab3c'],['sweep',16,'#3fc9b5']];
+  const styleBpm = () => { const r = STYLES[style].bpm; return Math.min(r[1], r[0] + 2 * (wave - 1)); };
   const melFlash = new Array(MEL.length).fill(-9);
   const unlocked = () => musicMode === 'bg' ? 16 : Math.min(16, 2 + pops);   // one new note per hit
   const layerOn = need => musicMode === 'bg' || pops >= need;
-  const musicGain = () => musicVol * 1.5;
+  const masterGain = () => musicVol * 1.25;   // the Volume slider sets the overall level (music and sounds)
+  const BASS = 0.67;                          // bass level, about a third below the earlier mix
 
   function initAudio(){
     if (ctx){ if (ctx.state === 'suspended') ctx.resume().catch(() => {}); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     ctx = new AC();
+    distCurve = new Float32Array(1024); softCurve = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++){ const x = i / 511.5 - 1; softCurve[i] = Math.tanh(2 * x) / Math.tanh(2); }
+    for (let i = 0; i < 1024; i++){ const x = i / 511.5 - 1; distCurve[i] = Math.tanh(4 * x) / Math.tanh(4); }
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 4; comp.connect(ctx.destination);
-    master = ctx.createGain(); master.gain.value = 1; master.connect(comp);
+    master = ctx.createGain(); master.gain.value = masterGain(); master.connect(comp);
     duck = ctx.createGain(); duck.connect(master);                       // sidechain "pump": ducks on every kick
-    musicBus = ctx.createGain(); musicBus.gain.value = musicGain(); musicBus.connect(duck);
-    kickBus = ctx.createGain(); kickBus.gain.value = musicGain(); kickBus.connect(master);
+    musicBus = ctx.createGain(); musicBus.gain.value = 1.2; musicBus.connect(duck);
+    kickBus = ctx.createGain(); kickBus.gain.value = 1.2; kickBus.connect(master);
     sfxBus = ctx.createGain(); sfxBus.gain.value = 0.8; sfxBus.connect(master);
     delay = ctx.createDelay(2); const fb = ctx.createGain(), wet = ctx.createGain(), damp = ctx.createBiquadFilter();
     fb.gain.value = 0.3; wet.gain.value = 0.3; damp.type = 'lowpass'; damp.frequency.value = 2800;
@@ -147,9 +207,16 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     n.connect(f); f.connect(g); g.connect(out); return f;
   }
   const kickTimes = [];
-  function kick(t){
+  function kick(t, hard){
     kickTimes.push(t); if (kickTimes.length > 8) kickTimes.shift();
-    tone(t, 'sine', 150, 45, 0.32, 1.0, kickBus); noiseHit(t, 'highpass', 3000, 0.012, 0.25, kickBus);
+    if (hard){
+      // distorted kick plus a low rumble right after it
+      const o = ctx.createOscillator(), sh = ctx.createWaveShaper(), g = ctx.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+      sh.curve = distCurve; env(g, t, 0.75, 0.002, 0.3); o.connect(sh); sh.connect(g); g.connect(kickBus); o.start(t); o.stop(t + 0.4);
+      noiseHit(t + 0.07, 'lowpass', 140, 0.28, 0.55, kickBus);
+    } else tone(t, 'sine', 150, 45, 0.32, 1.0, kickBus);
+    noiseHit(t, 'highpass', 3000, 0.012, 0.25, kickBus);
     duck.gain.cancelScheduledValues(t); duck.gain.setValueAtTime(0.3, t); duck.gain.linearRampToValueAtTime(1, t + 60 / bpm * 0.8);
   }
   const clap = t => [0, 0.011, 0.022].forEach((d, k) => { const f = noiseHit(t + d, 'bandpass', 1300, k === 2 ? 0.16 : 0.02, 0.5, musicBus); f.Q.value = 1.2; });
@@ -158,7 +225,28 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
     o.type = 'sawtooth'; o.frequency.value = f;
     lp.type = 'lowpass'; lp.Q.value = 13; lp.frequency.setValueAtTime(cut * 3, t); lp.frequency.exponentialRampToValueAtTime(cut, t + dur);
-    env(g, t, 0.26, 0.004, dur); o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + 0.05);
+    env(g, t, 0.26 * BASS, 0.004, dur); o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + 0.05);
+  }
+  const rim = t => { tone(t, 'triangle', 1700, 1500, 0.03, 0.3, musicBus); noiseHit(t, 'bandpass', 2600, 0.02, 0.25, musicBus); };
+  function roughBass(t, f, dur){
+    const o = ctx.createOscillator(), sh = ctx.createWaveShaper(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = f; sh.curve = softCurve;
+    lp.type = 'lowpass'; lp.Q.value = 4; lp.frequency.setValueAtTime(1400, t); lp.frequency.exponentialRampToValueAtTime(300, t + dur);
+    env(g, t, 0.22 * BASS, 0.004, dur); o.connect(sh); sh.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + 0.05);
+  }
+  // melody as a quick rising arpeggio: note, fifth, octave
+  function arp(t, f, sd){ [1, 1.5, 2].forEach((m, k) => stab(t + k * sd * 0.5, f * m, 0.045)); }
+  function roundBass(t, f, dur){
+    const o = ctx.createOscillator(), sub = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = f; sub.type = 'sine'; sub.frequency.value = f;
+    lp.type = 'lowpass'; lp.Q.value = 3; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(250, t + dur);
+    env(g, t, 0.3 * BASS, 0.005, dur); o.connect(lp); sub.connect(lp); lp.connect(g); g.connect(musicBus);
+    o.start(t); sub.start(t); o.stop(t + dur + 0.05); sub.stop(t + dur + 0.05);
+  }
+  function subBass(t, f, dur){
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(f * 1.04, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.06);
+    env(g, t, 0.55 * BASS, 0.006, dur); o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + 0.05);
   }
   function stab(t, f, vol){
     const g = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 4;
@@ -180,20 +268,30 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
   function scheduler(){
     while (nextT < ctx.currentTime + 0.12){
       const sd = 60 / bpm / 4;
-      if (musicMode !== 'off' && state !== 'paused') playStep(cur, nextT, sd);
+      if (nextStyle && cur % 16 === 0){ style = nextStyle; nextStyle = null; setTempo(styleBpm()); }   // switch style on the next bar
+      const swing = cur % 2 ? STYLES[style].swing * sd : 0;
+      if (musicMode !== 'off' && state !== 'paused') playStep(cur, nextT + swing, sd);
       nextT += sd; cur = (cur + 1) % STEPS;
     }
   }
   function playStep(i, t, sd){
     const n = unlocked();
-    if (i % 4 === 0) kick(t);                                              // four on the floor, always
-    MEL.forEach(([s, lane], idx) => { if (s === i && idx < n){ stab(t, mtof(laneMidi(57, lane)), 0.07); melFlash[idx] = t; } });
-    if (layerOn(4) && i % 4 === 2) hat(t, 0.22, true);
+    const S = STYLES[style], j = i % 16;
+    if (S.kick.includes(j)) kick(t, S.kickV === 'hard');                 // the kick always plays: the snowmen hop on it
+    MEL.forEach(([s, lane], idx) => { if (s === i && idx < n){ const f = mtof(laneMidi(57, lane)); if (S.mel === 'arp') arp(t, f, sd); else stab(t, f, 0.07); melFlash[idx] = t; } });
+    if (layerOn(4)){ if (S.hat === 'offbeat' && j % 4 === 2) hat(t, 0.22, true); else if (S.hat === 'sparse' && (j === 6 || j === 14)) hat(t, 0.12, false); }
     sweep += 0.012;
     const wide = layerOn(16), cut = wide ? 260 + 2200 * (0.5 + 0.5 * Math.sin(sweep)) : 300 + 500 * (0.5 + 0.5 * Math.sin(sweep * 1.7));
-    if (layerOn(8) && ACID[i] !== null) acid(t, mtof(33 + ACID[i]), sd * 0.9, cut);
-    if (layerOn(12) && CLAP.includes(i)) clap(t);
-    if (wide && i % 4 !== 2) hat(t, i % 2 ? 0.07 : 0.12, false);
+    const note = S.line[i % S.line.length];
+    if (layerOn(8) && note !== null){
+      const f = mtof(33 + note);
+      if (S.bass === 'acid') acid(t, f, sd * 0.9, cut);
+      else if (S.bass === 'rough') roughBass(t, f, sd * 1.4);
+      else if (S.bass === 'roll') roundBass(t, f, sd * 0.8);
+      else subBass(t, f, sd * 1.4);
+    }
+    if (layerOn(12) && S.clap.includes(j)){ if (S.clapV === 'rim') rim(t); else clap(t); }
+    if (wide && (S.hat !== 'offbeat' || j % 4 !== 2)) hat(t, i % 2 ? 0.07 : 0.12, false);
   }
   /* --- sound effects --- */
   const sfxOk = () => ctx && sfxOn;
@@ -221,8 +319,16 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
   const player = {x:W / 2, tx:null, arm:0};
   let balls = [], ebs = [], men = [], parts = [], fallers = [], debris = [], puffs = [], popups = [];
   const keys = {};
-  function newGame(){ wave = 1; score = 0; lives = 3; pops = 0; combo = 0; hurtT = 0; fallers = []; debris = []; startWave(); }
+  function newGame(){ count('start'); wave = 1; score = 0; lives = 3; pops = 0; combo = 0; hurtT = 0; fallers = []; debris = []; startWave(); }
   const HATS = ['top', 'tall', 'sombrero', 'cap'], CAPS = ['#3f7fd9', '#b23b4e', '#3fc9b5', '#f3ab3c'];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const HAIR = ['#e2c15b', '#b5462f', '#b8c2d4'];                        // blond, red, silver
+  // about 20 % snowwomen (pout, cheeky or wink); snowmen are half grim, a quarter cheeky, a quarter winking
+  function character(){
+    if (Math.random() < 0.2) return {hair:pick(HAIR), mood:pick(['pout', 'cheeky', 'wink']), hat:pick(['none', 'bow', 'sombrero', 'cap']), fat:0.82 + Math.random() * 0.2};
+    const r = Math.random();
+    return {mood:r < .5 ? 'angry' : r < .75 ? 'cheeky' : 'wink', hat:pick(HATS), fat:0.82 + Math.random() * 0.45};
+  }
   function startWave(){
     const n = Math.min(12, 3 + wave);
     const rows = wave === 1 ? [2] : wave === 2 ? [1, 2] : [0, 1, 2];
@@ -231,9 +337,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     for (let i = 0; i < n; i++){
       const row = rows[i % rows.length];
       men.push({row, x:60 + Math.random() * (W - 120), dir:Math.random() < .5 ? -1 : 1, v:base * (0.8 + Math.random() * 0.4), ph:Math.random() * 6, hp:2 + Math.floor((wave - 1) / 2), shake:0,
-        fat:0.82 + Math.random() * 0.45, hat:HATS[Math.floor(Math.random() * HATS.length)], capCol:CAPS[Math.floor(Math.random() * CAPS.length)]});
+        capCol:pick(CAPS), noseA:(Math.random() - .5) * 0.5, noseL:0.7 + Math.random() * 0.6, ...character()});
+      men[men.length - 1].nd = men[men.length - 1].dir;
     }
-    setTempo(Math.min(134, 122 + 2 * (wave - 1)));
+    setTempo(styleBpm());
+    if ([2, 3, 5, 8].includes(wave)) count('track-' + wave, true);
+    if (wave === 2) $('help').classList.add('closed');
     enemyCD = 150; banner = wave > 1 ? 100 : 0; state = 'play'; hud();
   }
   const $ = id => document.getElementById(id);
@@ -261,7 +370,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     sHit(fresh, power);
     if (Math.random() < Math.min(0.5, 0.12 + 0.06 * (wave - 1))){
       // the snowman topples off its terrace and falls into the valley
-      fallers.push({x:m.x, y, vx:(Math.random() - .5) * 1.5, vy:-3, rot:0, vr:0, t:0, s, dir:m.dir, fat:m.fat, hat:m.hat, capCol:m.capCol}); sFall();
+      fallers.push({x:m.x, y, vx:(Math.random() - .5) * 1.5, vy:-3, rot:0, vr:0, t:0, s, dir:m.dir, nd:m.nd, fat:m.fat, hat:m.hat, capCol:m.capCol, mood:m.mood, hair:m.hair, noseA:m.noseA, noseL:m.noseL}); sFall();
       burst(m.x, y - 40 * s, s, power * 0.4, false);
     } else burst(m.x, y - 30 * s, s, power, true, m);
     if (combo > 1) popups.push({x:m.x, y:y - 90 * s, t:60, text:'Combo ×' + combo});
@@ -279,7 +388,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
       debris.push({kind:'snow', x, y, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp - 3, rot:Math.random() * 6, vr:(Math.random() - .5) * .4, r:(4 + Math.random() * 9) * s, life:1});
     }
     if (full){
-      debris.push({kind:'hat', hat:look ? look.hat : 'top', capCol:look && look.capCol, x, y:y - 30 * s, vx:(Math.random() - .5) * 6, vy:-7 - power * 2, rot:0, vr:(Math.random() - .5) * .5, r:s, life:1});
+      if (!look || look.hat !== 'none') debris.push({kind:'hat', hat:look ? look.hat : 'top', capCol:look && look.capCol, x, y:y - 30 * s, vx:(Math.random() - .5) * 6, vy:-7 - power * 2, rot:0, vr:(Math.random() - .5) * .5, r:s, life:1});
       debris.push({kind:'carrot', x, y:y - 20 * s, vx:(Math.random() - .5) * 8, vy:-5, rot:0, vr:(Math.random() - .5) * .6, r:s, life:1});
       for (let k = 0; k < 3; k++) debris.push({kind:'coal', x, y, vx:(Math.random() - .5) * 8, vy:-Math.random() * 6, rot:0, vr:0, r:2.5 * s, life:1});
     }
@@ -298,16 +407,19 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
 
   /* ================= INPUT ================= */
   const cv = $('c'), g = cv.getContext('2d');
-  let holding = false;
+  let holding = false, touchMode = matchMedia('(pointer: coarse)').matches;   // finger or keyboard hint
   const toX = e => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; };
-  cv.addEventListener('pointerdown', e => { initAudio(); if (state !== 'play') return; holding = true; player.tx = toX(e); tryThrow(); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointerdown', e => { touchMode = e.pointerType === 'touch'; initAudio(); if (state !== 'play') return; holding = true; player.tx = toX(e); tryThrow(); cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { if (holding) player.tx = toX(e); });
   const up = () => { holding = false; player.tx = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   addEventListener('keydown', e => {
     if (['ArrowLeft','ArrowRight','ArrowUp',' ','a','d'].includes(e.key)) e.preventDefault();
-    keys[e.key] = true; initAudio();
+    keys[e.key] = true; touchMode = false; initAudio();
     if ((e.key === ' ' || e.key === 'Enter') && state !== 'play' && !$('overlay').classList.contains('hide')) $('ovB').click();
+    if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && !e.repeat){
+      if (state === 'play') pause(); else if (state === 'paused') $('ovB').click();
+    }
   });
   addEventListener('keyup', e => keys[e.key] = false);
   document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') pause(); });
@@ -326,13 +438,34 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     document.querySelectorAll('[data-i]').forEach(e => { e.textContent = t(e.dataset.i); });
     $('sfx').textContent = t(sfxOn ? 'sfxOn' : 'sfxOff');
     $('lang').textContent = lang === 'de' ? 'EN' : 'DE';
+    $('helpBody').innerHTML = t('help');
+    document.querySelector('#music [data-m=grow]').title = t('growTip');
     if (ovBuild) ovRender();
   }
-  $('lang').onclick = e => { lang = lang === 'de' ? 'en' : 'de'; try { localStorage.setItem('snowballRave.lang', lang); } catch (err) {} applyLang(); e.target.blur(); };
+  $('lang').onclick = e => { lang = lang === 'de' ? 'en' : 'de'; try { localStorage.setItem('snowballRave.lang', lang); } catch (err) {} applyLang(); if (lang === 'en') count('lang-en', true); e.target.blur(); };
+  $('style').textContent = STYLES[style].name;
+  $('style').addEventListener('click', e => {
+    initAudio();
+    const now = nextStyle || style, v = STYLE_IDS[(STYLE_IDS.indexOf(now) + 1) % STYLE_IDS.length];
+    if (ctx) nextStyle = v; else { style = v; setTempo(styleBpm()); }
+    $('style').textContent = STYLES[v].name;
+    try { localStorage.setItem('snowballRave.style', v); } catch (err) {}
+    count('style-' + v, true); e.target.blur();
+  });
+  $('helpOpen').onclick = () => $('help').classList.remove('closed');
+  $('helpClose').onclick = () => $('help').classList.add('closed');
+  const wide = matchMedia('(min-width:1001px)');
+  let noteShown = false;
+  function showNote(){
+    if (noteShown) return; noteShown = true;
+    $('note').textContent = t('browser'); $('note').classList.remove('hide');
+    setTimeout(() => $('note').classList.add('hide'), 9000);
+  }
+  if (!(window.AudioContext || window.webkitAudioContext)) setTimeout(showNote, 1500);
   overlay(() => ['Snowball Rave', t('start'), t('go')], newGame);
   applyLang();
-  $('music').addEventListener('click', e => { const m = e.target.dataset.m; if (!m) return; initAudio(); musicMode = m; [...$('music').children].forEach(b => b.classList.toggle('on', b.dataset.m === m)); e.target.blur(); });
-  $('vol').addEventListener('input', e => { musicVol = e.target.value / 100; if (musicBus){ musicBus.gain.value = musicGain(); kickBus.gain.value = musicGain(); } });
+  $('music').addEventListener('click', e => { const m = e.target.dataset.m; if (!m) return; initAudio(); musicMode = m; count('mode-' + m, true); [...$('music').children].forEach(b => b.classList.toggle('on', b.dataset.m === m)); e.target.blur(); });
+  $('vol').addEventListener('input', e => { musicVol = e.target.value / 100; if (master) master.gain.value = masterGain(); });
   $('sfx').onclick = e => { sfxOn = !sfxOn; $('sfx').textContent = t(sfxOn ? 'sfxOn' : 'sfxOff'); e.target.blur(); };
 
   /* ================= UPDATE ================= */
@@ -379,7 +512,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     men.forEach(m => {
       if (m.dead) return;
       if (m.shake > 0) m.shake--;
-      m.x += m.dir * m.v; m.ph += 0.15 * m.v;
+      m.x += m.dir * m.v; m.ph += 0.15 * m.v; m.nd += (m.dir - m.nd) * 0.15;   // nose swings round when turning
       if (m.x < 30 || m.x > W - 30){ m.dir *= -1; m.x = Math.max(30, Math.min(W - 30, m.x)); }
       if (wave >= 4 && Math.random() < 0.004) m.dir *= -1;
     });
@@ -423,6 +556,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
   addEventListener('resize', resize); resize();
   function circle(x, y, r, fill){ g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
   function drawHat(type, band, dir, capCol){
+    if (type === 'none') return;
+    if (type === 'bow'){ g.fillStyle = '#ff7096'; g.beginPath(); g.moveTo(6, -66); g.lineTo(-2, -73); g.lineTo(-2, -61); g.closePath(); g.moveTo(6, -66); g.lineTo(14, -73); g.lineTo(14, -61); g.closePath(); g.fill(); circle(6, -66, 2.6, '#d94f78'); return; }
     if (type === 'tall'){ g.fillStyle = '#1b1f27'; g.fillRect(-10, -101, 20, 32); g.fillRect(-15, -71, 30, 4); g.fillStyle = band; g.fillRect(-10, -74, 20, 3); }
     else if (type === 'sombrero'){
       g.fillStyle = '#d9a441'; g.beginPath(); g.ellipse(0, -70, 32, 6, 0, 0, 7); g.fill();
@@ -441,14 +576,60 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     kickTimes.forEach(k => { if (k <= now && k > last) last = k; });
     const dt = now - last; return dt < 0.22 ? Math.sin(dt / 0.22 * Math.PI) * 7 : 0;
   }
+  function hairBack(col){
+    g.fillStyle = col; g.beginPath(); g.moveTo(-15, -62);
+    g.bezierCurveTo(-20, -54, -21, -46, -18, -40); g.quadraticCurveTo(-14, -43, -11, -40); g.lineTo(11, -40); g.quadraticCurveTo(14, -43, 18, -40);
+    g.bezierCurveTo(21, -46, 20, -54, 15, -62); g.closePath(); g.fill();
+  }
+  function hairFront(col){
+    g.fillStyle = col; g.beginPath(); g.moveTo(-15, -56); g.bezierCurveTo(-16, -72, 16, -74, 15, -56);
+    g.quadraticCurveTo(9, -64, 2, -60); g.quadraticCurveTo(-5, -65, -15, -56); g.fill();
+  }
+  // faces: angry, cheeky, wink, pout (snowwomen), happy (player); fem adds lashes, blush and lipstick
+  function face(mood, fem, nd, noseA, noseL){
+    const ink = '#1b1f27', side = nd < 0 ? -1 : 1;
+    g.strokeStyle = ink; g.lineWidth = 2; g.lineCap = 'round';
+    if (mood === 'pout'){ circle(-4, -58.5, 2, ink); circle(6, -58.5, 2, ink); }
+    else if (mood === 'wink'){ circle(5, -57, 2, ink); g.beginPath(); g.moveTo(-8, -57); g.quadraticCurveTo(-5, -55, -2, -57); g.stroke(); }
+    else { circle(-5, -57, 2, ink); circle(5, -57, 2, ink); }
+    if (fem){
+      g.lineWidth = 1.1; g.beginPath();
+      [[-5, -1], [5, 1]].forEach(([x, k]) => { if (mood === 'wink' && x < 0) return; g.moveTo(x + 1.6 * k, -58.4); g.lineTo(x + 3.2 * k, -59.8); g.moveTo(x + 0.6 * k, -58.9); g.lineTo(x + 1.6 * k, -60.6); });
+      g.stroke();
+      g.fillStyle = 'rgba(255,112,150,.35)'; g.beginPath(); g.arc(-9, -51, 3, 0, 7); g.arc(9, -51, 3, 0, 7); g.fill();
+    }
+    g.lineWidth = fem ? 1.4 : 2; g.beginPath();
+    if (mood === 'angry'){ g.moveTo(-9, -63); g.lineTo(-2, -59); g.moveTo(9, -63); g.lineTo(2, -59); }
+    else if (mood === 'cheeky'){ g.moveTo(-9, -62); g.quadraticCurveTo(-5, -67, -1, -63); g.moveTo(2, -61); g.lineTo(9, -62); }
+    else if (mood === 'pout'){ g.moveTo(-8, -63); g.lineTo(-2, -64); g.moveTo(2, -65); g.quadraticCurveTo(6, -67, 9, -64); }
+    else if (mood === 'wink'){ g.moveTo(2, -62); g.lineTo(9, -63); }
+    g.stroke();
+    const lip = fem ? '#d62f5a' : ink;
+    g.strokeStyle = lip; g.lineWidth = fem ? 3 : 2; g.beginPath();
+    if (mood === 'pout'){ g.fillStyle = lip; g.ellipse(3, -47.5, 3.6, 3, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(2.2, -48.6, 1.3, .8, 0, 0, 7); g.fill(); }
+    else {
+      if (mood === 'angry'){ g.moveTo(-5, -46); g.quadraticCurveTo(0, -50, 5, -46); }
+      else if (mood === 'cheeky'){ g.moveTo(-6, -48); g.quadraticCurveTo(1, -46, 7, -51); }
+      else if (mood === 'wink'){ g.moveTo(-6, -49); g.quadraticCurveTo(0, -43, 6, -49); }
+      else { g.moveTo(-5, -48); g.quadraticCurveTo(0, -44, 5, -48); }
+      g.stroke();
+      if (mood === 'cheeky' && !fem) circle(5, -48, 2.2, '#ff7096');
+    }
+    // carrot: follows the walking direction, with its own angle (up = snooty, down = glum) and length
+    const L = 13 * noseL;
+    g.fillStyle = '#f08a24'; g.beginPath(); g.moveTo(0, -55); g.lineTo(L * nd, -53 - L * noseA * side); g.lineTo(0, -51); g.fill();
+    if (Math.abs(nd) < 0.35) circle(0, -53, 2.4, '#f08a24');               // seen from the front while turning
+  }
   function snowman(x, y, s, mood, dir, bob, arm, o){
     o = o || {}; const fat = o.fat || 1, hop = o.hop || 0;
     g.save(); g.translate(x, y); g.scale(s, s);
     g.fillStyle = 'rgba(0,0,0,' + (0.22 - hop * 0.012) + ')'; g.beginPath(); g.ellipse(0, 1, 22 * fat - hop, 5, 0, 0, 7); g.fill();
     g.translate(0, -hop); g.rotate(Math.sin(bob) * 0.06); g.scale(1, 1 + hop * 0.008);
     const ball = (cy, r) => { const gr = g.createRadialGradient(-r * .35, cy - r * .35, r * .2, 0, cy, r); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#c6d8ec'); circle(0, cy, r, gr); };
+    if (o.hair) hairBack(o.hair);
     g.save(); g.scale(fat, 1); ball(-22, 22); g.restore();
     g.save(); g.scale(1 + (fat - 1) * 0.35, 1); ball(-54, 14); g.restore();
+    if (o.hair) hairFront(o.hair);
     const ax = 18 * fat;
     g.strokeStyle = '#6b4a2b'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath();
     g.moveTo(-ax, -30); g.lineTo(-ax - 16, -42 + Math.sin(bob) * 4);
@@ -456,14 +637,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     g.stroke();
     if (arm > 0) circle(ax + 9, -66, 8, '#fff');
     [-14, -24, -34].forEach(yy => circle(0, yy, 2.2, '#1b1f27'));
-    circle(-5, -57, 2, '#1b1f27'); circle(5, -57, 2, '#1b1f27');
-    g.strokeStyle = '#1b1f27'; g.lineWidth = 2; g.beginPath();
-    if (mood === 'angry'){ g.moveTo(-9, -63); g.lineTo(-2, -59); g.moveTo(9, -63); g.lineTo(2, -59); g.moveTo(-5, -46); g.quadraticCurveTo(0, -50, 5, -46); }
-    else { g.moveTo(-5, -48); g.quadraticCurveTo(0, -44, 5, -48); }
-    g.stroke();
-    g.fillStyle = '#f08a24'; g.beginPath(); g.moveTo(0, -55); g.lineTo(13 * dir, -53); g.lineTo(0, -51); g.fill();
-    drawHat(o.hat || 'top', mood === 'angry' ? '#b23b4e' : '#3fc9b5', dir, o.capCol);
-    if (mood !== 'angry'){ g.fillStyle = '#ff7096'; g.fillRect(-13, -43, 26, 6); g.fillRect(4, -43, 6, 17); }
+    const nd = o.nd !== undefined ? o.nd : dir;
+    face(o.mood || mood, !!o.hair, nd, o.noseA || 0, o.noseL || 1);
+    drawHat(o.hat || 'top', mood === 'happy' ? '#3fc9b5' : '#b23b4e', nd < 0 ? -1 : 1, o.capCol);
+    if (mood === 'happy'){ g.fillStyle = '#ff7096'; g.fillRect(-13, -43, 26, 6); g.fillRect(4, -43, 6, 17); }
     g.restore();
   }
   function terrace(y, i){
@@ -484,7 +661,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     const hop = hopNow();
     ROWS.forEach((y, i) => {
       terrace(y, i);
-      men.forEach(m => { if (!m.dead && m.row === i) snowman(m.x + (m.shake ? (Math.random() - .5) * 5 : 0), y, ROW_SCALE[i], 'angry', m.dir, m.ph, 0, {fat:m.fat, hat:m.hat, capCol:m.capCol, hop}); });
+      men.forEach(m => { if (!m.dead && m.row === i) snowman(m.x + (m.shake ? (Math.random() - .5) * 5 : 0), y, ROW_SCALE[i], 'angry', m.dir, m.ph, 0, {fat:m.fat, hat:m.hat, capCol:m.capCol, mood:m.mood, hair:m.hair, nd:m.nd, noseA:m.noseA, noseL:m.noseL, hop}); });
     });
     // valley and ground
     g.fillStyle = '#22314d'; g.fillRect(0, ROWS[2] + 26, W, GROUND - ROWS[2] - 26);
@@ -534,9 +711,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
       if (wave === 3){ g.font = '500 18px system-ui, sans-serif'; g.fillStyle = '#ff7096'; g.fillText(t('back'), W / 2, 595); }
       g.globalAlpha = 1;
     }
-    if (state === 'play' && wave === 1 && pops === 0){
-      g.textAlign = 'center'; g.font = '500 17px system-ui, sans-serif'; g.fillStyle = 'rgba(233,237,245,.85)';
-      g.fillText(t('hint'), W / 2, H - 18);
+    if (state === 'play' && wave === 1 && pops === 0 && !wide.matches){
+      g.textAlign = 'center'; g.font = '600 17px system-ui, sans-serif'; g.fillStyle = '#33466a';
+      g.fillText(t(touchMode ? 'hintTouch' : 'hint'), W / 2, H - 18);
     }
     if (dropT > 0){
       g.textAlign = 'center'; g.globalAlpha = Math.min(1, dropT / 25);
@@ -546,7 +723,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
     }
   }
   let last = performance.now(), acc = 0;
+  let perfT = 0, perfN = 0;
   function frame(t){
+    if (state === 'play' && !noteShown && perfT < 4000){ perfT += Math.min(250, t - last); perfN++; if (perfT >= 4000 && perfN / 4 < 35) showNote(); }
     acc += Math.min(100, t - last); last = t;
     while (acc >= 1000 / 60){ step(); acc -= 1000 / 60; }
     draw(); requestAnimationFrame(frame);
